@@ -6,23 +6,39 @@ module top(
         output logic Hsync, Vsync
     );
 
-logic visible;
-logic [9:0] x;
+logic visible, hsync, vsync;
+logic [9:0] x, y;
+logic [7:0] rd_data;
+logic [16:0] rd_addr;
 
 vga_timing a0 (
     .clk(clk),
     .rst(btnC),
     .pixel_tick(),
     .visible(visible),
-    .hsync(Hsync),
-    .vsync(Vsync),
+    .hsync(hsync),
+    .vsync(vsync),
     .x(x),
-    .y()
+    .y(y)
 );
 
-color_bars a1 (
+framebuffer a1 (
+    .clk(clk),
+    .rd_addr(rd_addr),
+    .rd_data(rd_data)
+);
+
+fb_display a2 (
+    .clk(clk),
+    .hsync_in(hsync),
+    .vsync_in(vsync),
+    .visible_in(visible),
     .x(x),
-    .visible(visible),
+    .y(y),
+    .rd_data(rd_data),
+    .rd_addr(rd_addr),
+    .hsync_out(Hsync),
+    .vsync_out(Vsync),
     .red(vgaRed),
     .green(vgaGreen),
     .blue(vgaBlue)
