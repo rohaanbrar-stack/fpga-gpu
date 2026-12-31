@@ -8,7 +8,6 @@ module vga_timing(
     
 logic [1:0] counter;
 
-
 // 4:1 Clock prescaler
 always_ff @(posedge clk, posedge rst) begin
     if(rst) begin
